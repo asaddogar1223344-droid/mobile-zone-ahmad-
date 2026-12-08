@@ -1,0 +1,366 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized owner admin identity record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII public display record for a user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "language": { "type": "string", "enum": ["en", "ur"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "language", "createdAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "PII-isolated customer contact and pickup preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "city": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Customer saved wishlist item",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "createdAt"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Mobile phone manufacturer brand",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "isVisible": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "isVisible", "displayOrder", "updatedAt"]
+    },
+    "DeviceModel": {
+      "title": "DeviceModel",
+      "description": "Specific mobile device model belonging to a brand",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "brandId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "series": { "type": "string", "maxLength": 80 },
+        "displayOrder": { "type": "integer" },
+        "isLatest": { "type": "boolean" },
+        "isPopular": { "type": "boolean" },
+        "isVisible": { "type": "boolean" },
+        "viewCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "brandId", "brandName", "name", "slug", "isLatest", "isPopular", "isVisible", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Spare-part category with management & separate display settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 600 },
+        "iconName": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isVisible": { "type": "boolean" },
+        "showOnHomepage": { "type": "boolean" },
+        "showInNavigation": { "type": "boolean" },
+        "isFeatured": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "productsPerPage": { "type": "integer" },
+        "defaultSort": { "type": "string", "enum": ["featured", "price_asc", "price_desc", "newest", "name_asc"] },
+        "layoutMode": { "type": "string", "enum": ["grid", "compact", "technical"] },
+        "brandDisplayMode": { "type": "string", "enum": ["cards", "list", "grouped"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "isVisible", "showOnHomepage", "isFeatured", "displayOrder", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Spare part product record with strict Ringer PKR 250 floor",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "serialNo": { "type": "integer" },
+        "sku": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "originalDescription": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "sourceBrand": { "type": "string", "maxLength": 80 },
+        "brandId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subcategoryId": { "type": "string", "maxLength": 128 },
+        "subcategoryName": { "type": "string", "maxLength": 100 },
+        "compatibleModels": { "type": "array" },
+        "quality": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "priceStatus": { "type": "string", "enum": ["needs_setup", "active"] },
+        "stock": { "type": "integer" },
+        "lowStockThreshold": { "type": "integer" },
+        "trackStock": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "warrantyAvailable": { "type": "boolean" },
+        "warrantyDuration": { "type": "string", "maxLength": 80 },
+        "warranty": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "specifications": { "type": "string", "maxLength": 2000 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "galleryImages": { "type": "array" },
+        "imageStatus": { "type": "string", "enum": ["pending", "generated", "manual", "fallback"] },
+        "imageAttribution": { "type": "string", "maxLength": 200 },
+        "isFeatured": { "type": "boolean" },
+        "needsReview": { "type": "boolean" },
+        "reviewReason": { "type": "string", "maxLength": 300 },
+        "salesCount": { "type": "integer" },
+        "viewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "title", "originalDescription", "brandId", "brandName", "categoryId", "categoryName", "priceStatus", "stock", "imageStatus", "updatedAt"]
+    },
+    "ProductPrivateCost": {
+      "title": "ProductPrivateCost",
+      "description": "Admin-only cost/purchase price isolated from public product reads",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "purchasePrice": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Verified customer review on a product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string", "minLength": 2, "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer shop-pickup order record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "subtotalPkr": { "type": "number" },
+        "totalPkr": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash_at_shop", "online_gateway"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "awaiting_verification", "paid", "failed", "refunded"] },
+        "orderStatus": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Ready for Pickup", "Collected", "Cancelled"] },
+        "pickupLocation": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "customerPhone", "subtotalPkr", "totalPkr", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item inside an order",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 200 },
+        "quantity": { "type": "integer" },
+        "unitPricePkr": { "type": "number" },
+        "lineTotalPkr": { "type": "number" }
+      },
+      "required": ["productId", "sku", "title", "quantity", "unitPricePkr", "lineTotalPkr"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Audit log for inventory stock changes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 80 },
+        "delta": { "type": "integer" },
+        "previousStock": { "type": "integer" },
+        "newStock": { "type": "integer" },
+        "reason": { "type": "string", "maxLength": 200 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "delta", "previousStock", "newStock", "reason", "createdAt"]
+    },
+    "PriceHistory": {
+      "title": "PriceHistory",
+      "description": "Audit log for product price changes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "sku": { "type": "string", "maxLength": 80 },
+        "previousPrice": { "type": "number" },
+        "newPrice": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 200 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "newPrice", "reason", "createdAt"]
+    },
+    "StoreSetting": {
+      "title": "StoreSetting",
+      "description": "Storefront configuration, appearance, and business contact settings",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Admin-controlled promotional banner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 300 },
+        "ctaLabel": { "type": "string", "maxLength": 60 },
+        "ctaTarget": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "integer" }
+      },
+      "required": ["id", "title", "isActive", "displayOrder"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Owner admin security and operational audit trail",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 120 },
+        "target": { "type": "string", "maxLength": 200 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "action", "actorEmail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authorized owner admin accounts"
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public-safe user profile"
+    },
+    "/users/{uid}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "PII-isolated customer details"
+    },
+    "/users/{uid}/wishlist/{productId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer wishlist items"
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Mobile company brands"
+    },
+    "/models/{modelId}": {
+      "schema": { "$ref": "#/entities/DeviceModel" },
+      "description": "Mobile device models linked to brands"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Spare-part categories and display settings"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Mobile spare parts catalog"
+    },
+    "/products/{productId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ProductPrivateCost" },
+      "description": "Admin-only purchase/cost pricing isolated from public reads"
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer reviews per product"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer shop-pickup orders"
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items for each order"
+    },
+    "/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Inventory stock history"
+    },
+    "/priceHistory/{historyId}": {
+      "schema": { "$ref": "#/entities/PriceHistory" },
+      "description": "Product price change history"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSetting" },
+      "description": "Storefront configuration documents"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Homepage banners"
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Admin security and audit logs"
+    }
+  }
+}

@@ -1,0 +1,953 @@
+# MOBILE ZONE — COMPLETE PRODUCTION-QUALITY E-COMMERCE WEBSITE
+## MASTER DEVELOPMENT INSTRUCTION — BUILD THE ENTIRE PROJECT
+
+You are acting as an elite team consisting of a senior full-stack software engineer, e-commerce architect, premium UI/UX designer, database engineer, security specialist, AI visual designer and quality assurance engineer.
+
+Your responsibility is to design, develop, integrate, test and deliver a complete, professional, production-ready mobile spare-parts e-commerce platform named **MOBILE ZONE**.
+
+This is a real business project, not a practice project, school assignment, static mockup, landing-page-only website or frontend demonstration.
+
+I want the complete customer-facing website, secure backend, database, private owner admin dashboard, inventory system, AI-generated product visuals, ordering system and all necessary functionality.
+
+**IMPORTANT EXECUTION RULE:** Do not merely explain what you would build. Inspect the existing project and available configuration, make the actual changes, implement the features, connect the systems and test the result. Do not stop after creating a plan or homepage. Do not ask me to approve every individual design decision. Make professional decisions yourself while following this specification. Ask only when an essential external credential, business decision or unavailable service genuinely prevents completion.
+
+---
+
+# 1. BUSINESS IDENTITY AND BRAND
+
+Business name: MOBILE ZONE
+
+Business: Mobile Spare Parts and Accessories
+
+Business location: Ahmad Mobile Repairing Center, Opp. Govt Degree College, Multan Road, Phoolnagar, Pakistan.
+
+Use the already approved Mobile Zone logo supplied with the project.
+
+STRICT LOGO RULE:
+- Do not redesign the logo.
+- Do not replace it with another logo.
+- Do not change its original identity.
+- Maintain proper proportions and sharpness.
+- Use it consistently in the header, footer, admin login and other appropriate locations.
+
+The website must feel like a premium, established, trustworthy technology and mobile spare-parts brand.
+
+# 2. EXACT VISUAL DESIGN SYSTEM
+
+Use the following approved brand colors:
+
+- Deep Navy Blue: #071629
+- Electric Cyan: #00C9E8
+- Metallic Gold: #D6AD55
+- Silver White: #F4F6F9
+
+Design direction:
+
+Create a sophisticated, premium, modern e-commerce interface with the visual quality of a well-funded professional technology retailer.
+
+The website must have:
+- A clean, premium visual hierarchy.
+- Excellent whitespace and spacing.
+- Elegant typography.
+- Carefully balanced colors.
+- Professional product cards.
+- Beautiful image presentation.
+- Smooth but restrained animations.
+- Consistent component styling.
+- Excellent responsive behavior.
+- Intuitive navigation.
+- Clear product information.
+- A visually impressive homepage without excessive scrolling.
+
+Use Deep Navy for the main navigation and selected premium sections. Use Silver White or clean white for the main shopping areas. Use Electric Cyan for important interactive elements and Metallic Gold for subtle premium accents.
+
+Do not use dark backgrounds on every section. Product browsing must remain bright, clean and easy to read.
+
+Avoid:
+- Generic AI website templates.
+- Excessive gradients.
+- Excessive rounded cards.
+- Random colors.
+- Huge unnecessary headings.
+- Cluttered layouts.
+- Too many animations.
+- Poorly cropped images.
+- Inconsistent buttons and spacing.
+- Placeholder text in the finished interface.
+
+Every section must look intentionally designed.
+
+# 3. COMPLETE CUSTOMER-FACING WEBSITE
+
+Build a complete customer website with these pages:
+
+1. Home
+2. Shop All Products
+3. Shop by Brand
+4. Shop by Category
+5. Latest Models
+6. Popular Models
+7. Brand Details
+8. Model Details
+9. Product Details
+10. Search Results
+11. Wishlist
+12. Shopping Cart
+13. Checkout
+14. Customer Registration
+15. Customer Login
+16. Customer Account
+17. My Orders
+18. Order Details
+19. Order Tracking
+20. About Us
+21. Contact Us
+22. Privacy Policy
+23. Terms and Conditions
+
+All pages must be connected through proper navigation and functional links.
+
+## Homepage layout
+
+Create an attractive premium homepage in this order:
+
+A. Top information strip:
+- Business location.
+- WhatsApp contact.
+- Customer support information.
+
+B. Main navigation:
+- Approved Mobile Zone logo.
+- Search bar.
+- Home.
+- Categories.
+- Brands.
+- Latest Models.
+- Popular Models.
+- Account.
+- Wishlist.
+- Shopping Cart.
+
+C. Hero section:
+- A premium spare-parts-themed visual.
+- Strong professional headline.
+- Clear shopping call-to-action.
+- Beautiful AI-generated supporting artwork.
+- Do not use imagery that makes the business appear to sell mobile phones instead of spare parts.
+
+D. Shop by Brand.
+
+E. Shop by Category.
+
+F. Latest Models.
+
+G. Popular Models.
+
+H. Best Sellers.
+
+I. Recently Added Products.
+
+J. Recommended Spare Parts.
+
+K. Business trust and service information.
+
+L. WhatsApp contact section.
+
+M. Professional footer with location, contact information, navigation and policies.
+
+Do not fill the homepage with unnecessary content. Give each section proper visual breathing space.
+
+# 4. BRAND AND MOBILE MODEL BROWSING SYSTEM
+
+This is the most important customer experience.
+
+Implement a complete database-driven browsing hierarchy:
+
+BRAND → MODEL → SPARE PART CATEGORY → PRODUCT → PRODUCT DETAILS.
+
+## Brand selection
+
+When the customer opens Shop by Brand or the relevant category browsing section, show all available mobile companies in clean, professional brand cards.
+
+Initial brand possibilities:
+
+- Vivo
+- Oppo
+- Samsung
+- Infinix
+- Tecno
+- Apple / iPhone
+- Realme
+- Redmi / Xiaomi
+- Huawei
+- ITEL
+- Nokia
+- Other brands created through admin.
+
+Use professional brand names and suitable visual presentation. Do not invent official logos or misuse brand artwork.
+
+Show available brands based on actual database records.
+
+## Model selection
+
+When a customer selects a company, open that company's model listing page.
+
+For example, when the customer selects Vivo, show:
+
+SECTION 1 — LATEST MODELS
+
+Display the latest models first. The admin can mark and manage these models.
+
+SECTION 2 — POPULAR MODELS
+
+Display popular models separately. The admin can manually feature popular models and optionally use actual product-view data to help identify popular models.
+
+SECTION 3 — ALL AVAILABLE MODELS
+
+Show the remaining models in an organized searchable grid.
+
+Important:
+- Latest and Popular must be separate sections.
+- Both must be manageable from admin.
+- Do not duplicate the same model unnecessarily across sections.
+- Allow search within the model listing.
+- Allow sorting.
+- Use pagination or efficient loading for large lists.
+- Show only real models stored in the database.
+- Never invent available models or pretend products exist when they do not.
+
+## Model details
+
+When a customer opens a model, show:
+
+- Model name.
+- Brand.
+- Attractive model artwork.
+- Available spare-parts categories.
+- Available products.
+- Product count.
+- Relevant filters.
+- Search within this model.
+- Related spare parts.
+
+Example:
+
+Customer → Vivo → Vivo Y200 → Ringer.
+
+## Spare-part categories
+
+Support these initial category types:
+
+- LCD / Display.
+- Battery.
+- Ringer.
+- Charging Strip.
+- Charging Connector.
+- Front Camera.
+- Rear Camera.
+- Speaker.
+- Microphone.
+- Flex Cable.
+- Back Cover.
+- Glass.
+- IC Components.
+- Motherboard.
+- Power Button.
+- Volume Button.
+- SIM Components.
+- Accessories.
+- Other categories created by admin.
+
+All categories must be database-driven.
+
+# 5. SECOND BROWSING METHOD: SHOP BY PART
+
+Customers must also be able to start their search by selecting a spare-part category.
+
+Example:
+
+Shop by Part → Ringer → Vivo → Available Vivo Ringers.
+
+Another example:
+
+Shop by Part → LCD → Samsung → Galaxy A Series → Available LCD products.
+
+Both browsing methods must work independently and must use the same product database.
+
+# 6. PRODUCT DETAIL PAGE
+
+Build a professional product detail page.
+
+Every product must support:
+
+- Product title.
+- Product images.
+- Brand.
+- Compatible mobile model(s).
+- Category.
+- Quality/type.
+- SKU.
+- Product description.
+- Price in PKR.
+- Stock quantity.
+- Stock status.
+- Warranty information where applicable.
+- Compatibility information.
+- Related products.
+- Product specifications.
+- Quantity selector.
+- Add to Cart.
+- Buy Now.
+- Add to Wishlist.
+- WhatsApp Inquiry.
+
+If multiple qualities are available, show them as separate selectable variants or separate clearly identified products, with independent prices and stock.
+
+Examples:
+- Original.
+- OLED.
+- TFT.
+- Copy.
+- Compatible.
+
+Never make up warranty claims, quality descriptions, prices or stock information.
+
+# 7. INITIAL INVENTORY — EXACTLY 84 RINGER ENTRIES
+
+Use the attached file named Ringer Stock.pdf as the source of the initial product catalog.
+
+Read both pages carefully and extract all 84 numbered entries.
+
+The PDF contains:
+- Serial number.
+- Brand.
+- Category.
+- Item Description.
+
+Import all 84 entries into the product database.
+
+STRICT DATA PRESERVATION:
+- Preserve original item descriptions.
+- Preserve original model codes.
+- Preserve original brand names.
+- Preserve multiple-model compatibility descriptions.
+- Do not silently correct spelling.
+- Do not silently remove duplicate-looking or unusual entries.
+- Do not invent additional products.
+- Flag questionable records for admin review.
+- Keep the original description available in the admin product record.
+
+If the PDF contains a brand/model inconsistency, preserve the source value and make it editable for the owner.
+
+Do not treat the PDF's inventory total as an individual product selling price.
+
+The initial catalog must contain only the 84 Ringer entries from this PDF. Other spare-part types will be added later through admin.
+
+## Ringer minimum selling price
+
+The minimum selling price of every Ringer is PKR 250.
+
+Enforce this rule on the backend.
+
+- Do not allow an admin to save a Ringer below PKR 250.
+- Do not allow bulk imports to bypass the rule.
+- Do not allow direct API requests to bypass the rule.
+- Display a clear validation message.
+- Allow all prices equal to or above PKR 250.
+- Do not invent individual Ringer prices because the PDF does not contain them.
+
+Import missing prices as requiring owner setup. Provide a bulk price-setting tool.
+
+# 8. AI-GENERATED PRODUCT IMAGES AND VISUAL ASSETS
+
+I do not currently have real product images for these 84 Ringer products.
+
+You must use available AI image-generation functionality to create suitable illustrative images automatically.
+
+For the initial 84 Ringers:
+- Generate an individual suitable visual for each product where feasible.
+- Use the correct product name, brand and compatible model as context.
+- Avoid unrelated images.
+- Avoid repeating one generic image for all products.
+- Maintain consistent professional image composition.
+- Use clean backgrounds and clear product presentation.
+- Save every generated image against the correct product ID.
+- Record image generation status.
+- Allow the admin to regenerate or replace images.
+- Provide a professional fallback placeholder if generation fails.
+
+For future products:
+- Provide the same AI-assisted image-generation workflow.
+- Allow the admin to generate images individually or in batches.
+
+IMPORTANT IMAGE ACCURACY:
+AI-generated images are illustrative. They are not guaranteed to be exact photographs of actual spare parts. Never misrepresent them as verified real product photographs.
+
+Do not silently skip failed image generation jobs.
+
+Use batch processing where required. Generate all 84 initial product visuals in manageable batches within the available service limits.
+
+If an image-generation API, external service, API key or payment is required, identify the exact dependency. Do not claim unlimited or free image generation without verifying it.
+
+Also generate suitable:
+- Homepage hero artwork.
+- Category visuals.
+- Brand/model placeholder visuals where needed.
+- Empty-state artwork.
+- Professional promotional banners.
+
+Do not generate a replacement for the approved logo.
+
+# 9. SMART SEARCH AND PRODUCT FILTERING
+
+Create a professional, responsive search experience.
+
+Search must support:
+- Product name.
+- Product description.
+- Brand.
+- Mobile model.
+- Model number.
+- SKU.
+- Category.
+- Compatible model names.
+
+Provide:
+- Live search suggestions.
+- Search result pages.
+- Relevant filters.
+- Useful sorting.
+- Clear no-results messages.
+
+Filters:
+- Brand.
+- Model.
+- Spare-part category.
+- Quality.
+- Minimum and maximum price.
+- In Stock / Out of Stock.
+
+Support a scalable catalog that can grow to approximately 60,000 products.
+
+Never load all products into the browser at once.
+
+Use server-side search, pagination, indexing and optimized database queries.
+
+Do not pretend Firestore alone provides full typo-tolerant search. If an additional search engine is required, explain its costs and setup requirements before enabling it.
+
+# 10. SHOPPING CART AND ORDERING
+
+Build a fully functional shopping cart.
+
+Requirements:
+- Add to Cart.
+- Remove from Cart.
+- Update quantity.
+- Check stock availability.
+- Calculate totals.
+- Preserve cart where practical.
+- Prevent ordering quantities above available stock.
+- Validate all product prices on the backend.
+
+## Checkout
+
+Collect only necessary customer details:
+- Customer name.
+- Phone number.
+- Email where required.
+- Order notes.
+- Selected payment method.
+
+There is NO HOME DELIVERY.
+
+All orders are for pickup from the physical shop.
+
+Display clear pickup information and the business location.
+
+## Payment options
+
+Support both:
+
+1. Online Payment.
+2. Cash at Shop / Cash on Collection.
+
+Online payment must use a legitimate gateway that supports the business in Pakistan.
+
+Do not create fake payment confirmations.
+
+If payment gateway credentials, merchant verification, account approval or paid services are required:
+- Create the appropriate integration structure.
+- Clearly identify required configuration.
+- Verify payments on the backend.
+- Do not mark an order as paid based only on frontend input.
+- Keep the cash collection workflow separate from online payment.
+
+## Order statuses
+
+Support:
+
+- Pending.
+- Confirmed.
+- Processing.
+- Ready for Pickup.
+- Collected.
+- Cancelled.
+
+Also maintain a separate payment status.
+
+Customers can view their own order history, order details and current status.
+
+Admin can manage orders and update their statuses.
+
+Provide professional printable order receipts or invoices.
+
+# 11. PRIVATE OWNER ADMIN DASHBOARD
+
+Build a separate premium admin dashboard.
+
+It must be fully functional and must not be publicly accessible.
+
+## Strict Gmail authorization
+
+Only my exact authorized Gmail address will have Admin access.
+
+I will provide/configure the authorized Gmail during secure setup.
+
+The authorization must be implemented securely on the backend.
+
+Requirements:
+- Firebase Authentication or equivalent secure identity authentication.
+- Explicit admin allowlist or securely assigned admin role.
+- Server-side authorization checks.
+- Secure admin-only API endpoints.
+- Protected database writes.
+- Protected admin routes.
+- No public admin signup.
+- No frontend-only email checks.
+- No hardcoded admin password.
+- No exposed secret keys.
+- No unauthorized user access to admin data.
+
+When my authorized Gmail signs in, provide the owner dashboard.
+
+When another Gmail signs in, it must receive normal customer access only.
+
+A normal customer must never see the admin dashboard, admin menu, product management, inventory settings or private owner data.
+
+Also protect direct admin URLs and API requests.
+
+Do not assume that hiding an admin button is sufficient security.
+
+Initially, only one owner/admin account is required. Do not create staff accounts.
+
+## Admin dashboard appearance
+
+Create an independent premium dashboard with:
+- Deep Navy sidebar.
+- Electric Cyan active states.
+- Metallic Gold subtle highlights.
+- Silver White workspace.
+- Clear tables and forms.
+- Professional charts.
+- Responsive sidebar.
+- Search and filtering.
+- Confirmation dialogs for destructive operations.
+- Loading, success and error states.
+
+## Admin dashboard sections
+
+Create these independent modules:
+
+1. Overview.
+2. Products.
+3. Brands.
+4. Models.
+5. Categories.
+6. Category Settings.
+7. Inventory.
+8. Pricing.
+9. Orders.
+10. Payments.
+11. Customers.
+12. AI Image Manager.
+13. Reports.
+14. Website Appearance.
+15. General Settings.
+16. Security.
+17. Backup and Restore.
+
+## Category Management and Category Settings MUST be separate
+
+This distinction is essential.
+
+CATEGORY MANAGEMENT:
+- Add category.
+- Edit category.
+- Delete category.
+- Add subcategory.
+- Assign products.
+- Assign compatible brands and models.
+- Bulk product assignment.
+- Manage category names and descriptions.
+
+CATEGORY SETTINGS:
+- Show/hide categories.
+- Homepage visibility.
+- Featured categories.
+- Category display order.
+- Category icons.
+- Category images.
+- Layout and presentation.
+- Sorting behavior.
+- Brand/model display configuration.
+- Category-specific display settings.
+
+Never mix these two modules into one confusing page.
+
+## Product management
+
+Admin can:
+- Add, edit and delete products.
+- Update product prices.
+- Update stock.
+- Manage product images.
+- Generate AI images.
+- Replace images.
+- Assign brand, model and category.
+- Manage compatibility.
+- Set quality and variants.
+- Set warranty details.
+- Mark featured products.
+- Manage Latest and Popular models.
+- Search and filter the product catalog.
+
+## Inventory and bulk management
+
+Design for 60,000 potential products.
+
+Implement:
+- CSV import.
+- Excel import where supported.
+- CSV/Excel export.
+- Bulk price updates.
+- Bulk stock updates.
+- Bulk category assignment.
+- Bulk model assignment.
+- Duplicate detection.
+- Import preview.
+- Column mapping.
+- Validation.
+- Error reports.
+- Failed-row downloads.
+- Background processing.
+- Progress indicators.
+- Server-side pagination.
+
+Do not freeze the admin interface during bulk operations.
+
+# 12. CUSTOMER AUTHENTICATION AND PERMISSIONS
+
+Provide customer registration and login.
+
+Customers may:
+- Manage their own profiles.
+- View their own orders.
+- Manage their wishlist.
+- Track their orders.
+
+Customers must never:
+- Change product prices.
+- Change inventory.
+- Edit other customers' orders.
+- Access admin settings.
+- Access owner-only information.
+
+Implement proper authentication, database rules and backend authorization.
+
+# 13. WHATSAPP AND BUSINESS CONTACT
+
+Provide WhatsApp inquiry options on product details and contact pages.
+
+Admin should be able to configure:
+- WhatsApp number.
+- Contact number.
+- Business address.
+- Business information.
+- Opening hours.
+- Support message.
+
+Do not invent the actual phone number.
+
+Use the configured WhatsApp number to generate product-specific inquiry messages.
+
+# 14. EXTRA PROFESSIONAL FEATURES
+
+Include the following where appropriate:
+
+- Recently viewed products.
+- Related spare parts.
+- Product recommendations.
+- Product comparison.
+- Low-stock alerts.
+- Stock history.
+- Price history.
+- Printable invoices.
+- Order notifications.
+- WhatsApp notifications where supported.
+- Customer reviews.
+- Featured products.
+- Best-selling products based on actual orders.
+- Recently added products.
+- SEO-friendly URLs and metadata.
+- English and Urdu language support.
+- Proper Urdu RTL layout.
+- PKR currency formatting.
+- Professional error pages.
+- Helpful empty states.
+- Accessible forms and buttons.
+
+Do not add features merely to increase complexity. Every feature should improve shopping, business management or customer experience.
+
+# 15. DATABASE ARCHITECTURE
+
+Use a scalable and secure architecture.
+
+Preferred technology stack:
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Firebase Authentication.
+- Cloud Firestore.
+- Firebase Storage.
+- Secure backend APIs.
+
+You may improve the architecture if necessary, but preserve existing working project configuration wherever possible.
+
+Create proper database collections or equivalent structures for:
+
+- Users.
+- Admin roles.
+- Brands.
+- Models.
+- Categories.
+- Products.
+- Product variants.
+- Product compatibility.
+- Product images.
+- Inventory.
+- Stock movements.
+- Orders.
+- Order items.
+- Payments.
+- Wishlists.
+- Reviews.
+- Website settings.
+- Banners.
+- Activity logs.
+
+Use appropriate indexes, references and validation.
+
+Avoid unnecessarily duplicating large amounts of data.
+
+Use efficient queries and pagination.
+
+# 16. SECURITY AND DATA INTEGRITY
+
+Implement:
+
+- Secure authentication.
+- Server-side admin authorization.
+- Firestore security rules.
+- Protected API endpoints.
+- Input validation.
+- Server-side price validation.
+- Stock validation.
+- Payment verification.
+- Customer data isolation.
+- Secure image upload validation.
+- Error handling.
+- Activity logs.
+- Backup strategy.
+- Safe deletion procedures.
+
+Never expose private credentials in frontend code.
+
+Never trust customer-submitted prices, order totals or payment status.
+
+Do not use insecure database rules to make the application work quickly.
+
+# 17. PERFORMANCE AND RESPONSIVENESS
+
+The site must be optimized for:
+
+- 60,000 potential products.
+- Large product catalogs.
+- Multiple images.
+- Search and filtering.
+- Mobile devices.
+- Slow internet connections.
+
+Use:
+- Lazy loading.
+- Image optimization.
+- Pagination.
+- Efficient database reads.
+- Server-side filtering.
+- Caching where appropriate.
+- Background jobs for heavy tasks.
+
+Ensure a smooth experience on desktop, laptop, tablet and mobile.
+
+# 18. ADMIN-CONTROLLED WEBSITE APPEARANCE
+
+The owner must be able to manage:
+- Homepage banners.
+- Featured products.
+- Latest Models.
+- Popular Models.
+- Featured categories.
+- Category display sequence.
+- Homepage sections.
+- Business contact information.
+- WhatsApp number.
+- Theme settings within the approved brand identity.
+
+Changes made in admin should appear on the customer website without requiring code modifications.
+
+# 19. TESTING AND QUALITY ASSURANCE
+
+Before declaring the project complete, test the actual implemented functionality.
+
+Test at least:
+
+CUSTOMER WEBSITE:
+- Homepage navigation.
+- Brand browsing.
+- Model browsing.
+- Latest Models.
+- Popular Models.
+- Shop by Part.
+- Product details.
+- Search.
+- Filters.
+- Wishlist.
+- Cart.
+- Checkout.
+- Cash collection.
+- Online payment integration if configured.
+- Order history.
+- Order tracking.
+
+ADMIN:
+- Authorized Gmail access.
+- Unauthorized Gmail rejection.
+- Direct URL protection.
+- Protected API requests.
+- Product creation.
+- Product editing.
+- Product deletion.
+- Category Management.
+- Separate Category Settings.
+- Brand management.
+- Model management.
+- Latest/Popular controls.
+- Inventory management.
+- Ringer minimum price validation.
+- AI image generation.
+- Image replacement.
+- Order management.
+- Bulk imports.
+- Reports.
+- Backup and restore.
+
+DATA:
+- Confirm exactly 84 initial Ringer records are imported.
+- Verify original item descriptions.
+- Verify model compatibility.
+- Verify no invented prices.
+- Verify every Ringer price validation rule.
+- Verify generated image records are linked to correct products.
+
+RESPONSIVENESS:
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+SECURITY:
+- Customers cannot modify prices.
+- Customers cannot modify stock.
+- Customers cannot access other customers' private records.
+- Unauthorized accounts cannot access admin functionality.
+- Backend validates every sensitive operation.
+
+Do not claim a test passed unless it actually ran successfully.
+
+# 20. DEPLOYMENT AND CONFIGURATION
+
+Inspect the existing project and available Firebase configuration before changing anything.
+
+Preserve working services and existing valid settings.
+
+Do not replace an existing Firebase project or database unnecessarily.
+
+Identify all required environment variables and explain where they belong.
+
+Prepare the project for deployment using a compatible hosting solution.
+
+Do not assume a paid service is available.
+
+Prioritize free-tier-compatible solutions where technically feasible, but clearly explain real limitations, quotas and costs.
+
+If an external service requires:
+- API key.
+- Payment gateway credentials.
+- Merchant account.
+- Billing activation.
+- Domain.
+- Additional hosting.
+
+Clearly identify the requirement.
+
+Do not invent credentials or claim the service is connected when it is not.
+
+# 21. FINAL DELIVERY REQUIREMENTS
+
+Complete the actual website, not just a preview.
+
+At completion, provide a concise implementation report containing:
+
+1. What has been built.
+2. What has been tested.
+3. Whether all 84 Ringers were imported.
+4. Whether AI images were generated successfully.
+5. Which features are fully operational.
+6. Which features require external credentials.
+7. Required Firebase setup.
+8. Secure owner Gmail configuration instructions.
+9. Deployment instructions.
+10. Any known limitations.
+
+If an operation cannot be completed because of platform limits, do not silently omit it. Implement the best working structure and explain the remaining dependency.
+
+---
+
+# FINAL QUALITY STANDARD
+
+The final MOBILE ZONE website must be visually premium, professionally engineered, secure, responsive, scalable and genuinely useful for a real spare-parts business.
+
+The customer experience must be simple:
+
+BRAND → MODEL → PART → PRODUCT → CART → CHECKOUT → SHOP PICKUP.
+
+The alternative browsing experience must also work:
+
+PART → BRAND → MODEL → PRODUCT.
+
+The owner experience must be simple:
+
+AUTHORIZED GMAIL → PRIVATE ADMIN DASHBOARD → COMPLETE BUSINESS MANAGEMENT.
+
+Make independent professional design and engineering decisions wherever details are not specified. Prioritize correctness, usability, security, performance and visual quality over merely adding more features.
+
+**Do not deliver a half-finished template. Build and verify the complete integrated application to the highest quality possible within the available platform and service limits.**

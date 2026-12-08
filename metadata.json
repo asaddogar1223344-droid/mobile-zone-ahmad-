@@ -1,0 +1,6 @@
+{
+  "name": "MOBILE ZONE — Mobile Spare Parts & Accessories",
+  "description": "Precision mobile spare parts and accessories store in Phoolnagar, Pakistan. Shop authentic Ringers, OLED displays, batteries, and repair components by brand and model for in-shop pickup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
